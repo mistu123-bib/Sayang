@@ -1,0 +1,24 @@
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',sans-serif}
+body{background:linear-gradient(160deg,#ff2e63,#ff9a9e,#ffd6e0);min-height:100vh;padding:18px;color:#333}
+.hidden{display:none!important}
+#opening,#main{max-width:400px;margin:0 auto;text-align:center}
+#opening{background:white;border-radius:30px;padding:35px 22px;margin-top:60px;box-shadow:0 20px 40px rgba(0,0,0,.2)}
+.big-heart{font-size:80px;animation:beat 1s infinite}
+@keyframes beat{0%,100%{transform:scale(1)}50%{transform:scale(1.2)}}
+#opening h1{letter-spacing:3px;color:#ff2e63;margin:10px 0}
+#opening input{width:100%;padding:14px;border-radius:50px;border:2px solid #ffe0e6;text-align:center;font-size:16px;margin:15px 0;outline:none}
+#opening button,.menu button,.challenge button{border:none;background:#ff2e63;color:white;padding:14px 20px;border-radius:50px;font-weight:800;cursor:pointer;width:100%}
+.top{display:flex;justify-content:space-between;font-size:12px;font-weight:800;color:white;margin-bottom:15px}
+.hello{font-size:28px;color:white;text-align:left}
+.subtitle{color:white;text-align:left;opacity:.9;margin:5px 0 15px}
+.meter-box{background:white;border-radius:20px;padding:16px;margin-bottom:14px}
+.meter{height:14px;background:#ffe0e6;border-radius:20px;overflow:hidden;margin:10px 0}
+#meterFill{height:100%;width:0;background:linear-gradient(90deg,#ff2e63,#ff9a9e);transition:1s}
+.gombal-card{background:white;border-radius:22px;padding:22px;min-height:140px;cursor:pointer;box-shadow:0 10px 25px rgba(0,0,0,.15)}
+.gombal-card .emoji{font-size:30px}
+.gombal-card p{font-size:18px;font-weight:700;line-height:1.5;margin:10px 0}
+.menu{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin:14px 0}
+.menu button{font-size:12px;padding:12px 5px}
+.challenge{background:#2b2b2b;color:white;border-radius:20px;padding:18px}
+.challenge button{background:white;color:#333;margin-top:10px}
+.footer{color:white;font-size:11px;margin-top:15px}
