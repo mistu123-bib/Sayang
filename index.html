@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gombal ❤️ Buat Nanat</title>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#ff2e63">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',sans-serif}
+body{background:linear-gradient(160deg,#ff2e63,#ff6b9d,#ffd6e0);min-height:100vh;padding:18px;color:#333;overflow-x:hidden;animation:gradasi 6s infinite alternate}
+@keyframes gradasi{from{filter:hue-rotate(0deg)}to{filter:hue-rotate(25deg)}}
+@keyframes jatuh{to{transform:translateY(110vh) rotate(360deg);opacity:0}}
+@keyframes melayang{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+@keyframes beat{0%,100%{transform:scale(1)}50%{transform:scale(1.2)}}
+.hidden{display:none!important}
+#opening,#main{max-width:400px;margin:0 auto;text-align:center;position:relative;z-index:2}
+#opening{background:white;border-radius:30px;padding:35px 22px;margin-top:50px;box-shadow:0 20px 40px rgba(0,0,0,.25)}
+.big-heart{font-size:85px;animation:beat 1s infinite}
+#opening h1{letter-spacing:3px;color:#ff2e63;margin:10px 0;font-size:28px}
+#opening p{color:#888;font-size:14px}
+#opening input{width:100%;padding:15px;border-radius:50px;border:2px solid #ffe0e6;text-align:center;font-size:16px;margin:18px 0;outline:none}
+#opening button,.menu button,.challenge button{border:none;background:#ff2e63;color:white;padding:15px 20px;border-radius:50px;font-weight:800;cursor:pointer;width:100%;font-size:15px;box-shadow:0 8px 20px rgba(255,46,99,.4)}
+#opening button:active,.menu button:active{transform:scale(.97)}
+.top{display:flex;justify-content:space-between;font-size:12px;font-weight:800;color:white;margin-bottom:15px}
+.hello{font-size:30px;color:white;text-align:left;text-shadow:0 2px 10px rgba(0,0,0,.2)}
+.subtitle{color:white;text-align:left;opacity:.95;margin:5px 0 15px}
+.meter-box{background:rgba(255,255,255,.95);border-radius:20px;padding:16px;margin-bottom:14px;box-shadow:0 10px 20px rgba(0,0,0,.1)}
+.meter-box p{font-size:12px;font-weight:800}
+.meter{height:16px;background:#ffe0e6;border-radius:20px;overflow:hidden;margin:10px 0}
+#meterFill{height:100%;width:0;background:linear-gradient(90deg,#ff2e63,#ffb347);transition:1.2s;border-radius:20px}
+#meterText{color:#ff2e63}
+.gombal-card{background:white;border-radius:24px;padding:24px;min-height:160px;cursor:pointer;box-shadow:0 15px 30px rgba(0,0,0,.18);animation:melayang 3s infinite}
+.gombal-card .emoji{font-size:32px}
+.gombal-card p{font-size:19px;font-weight:700;line-height:1.55;margin:12px 0;min-height:85px}
+.gombal-card small{color:#aaa}
+.menu{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin:14px 0}
+.menu button{font-size:12px;padding:13px 5px}
+.challenge{background:#1e1e1e;color:white;border-radius:22px;padding:20px;text-align:left}
+.challenge h3{font-size:14px;margin-bottom:8px}
+.challenge p{font-size:15px;line-height:1.5}
+.challenge button{background:white;color:#222;margin-top:12px;box-shadow:none}
+.footer{color:white;font-size:11px;margin-top:16px;opacity:.9}
+.music-on{background:#00c853!important}
+</style>
+</head>
+<body>
+
+<!-- OPENING -->
+<div id="opening">
+  <div class="big-heart">❤️</div>
+  <h1>BUAT KAMU</h1>
+  <p>Siapa nama sayang kamu?</p>
+  <input id="namaInput" placeholder="Tulis nama dia disini... ex: Nanat">
+  <button onclick="masuk()">BUKA SURPRISE 💌</button>
+  <p style="margin-top:15px;font-size:11px">Dibuat khusus, cuma buat 1 orang ✨</p>
+</div>
+
+<!-- MAIN -->
+<div id="main" class="hidden">
+  <div class="top"><span>❤️ GOMBAL </span><span id="tanggal"></span></div>
+  <div class="hello">Hai <b id="namaSayang">Sayang</b>!</div>
+  <p class="subtitle">Hari ini aku punya sesuatu buat kamu...</p>
+
+  <div class="meter-box">
+    <p>💖 LOVE METER KAMU HARI INI</p>
+    <div class="meter"><div id="meterFill"></div></div>
+    <p id="meterText">100% - Sayang Banget!</p>
+  </div>
+
+  <div class="gombal-card" onclick="gombalLagi()">
+    <span class="emoji">💬</span>
+    <p id="gombalText">Klik kartunya...</p>
+    <small>👆 Klik kartu buat gombal baru</small>
+  </div>
+
+  <div class="menu">
+    <button onclick="gombalLagi()">🎲 GOMBAL LAGI</button>
+    <button onclick="kirimWa()">💌 KIRIM WA</button>
+    <button id="btnMusik" onclick="putarMusik()">🎵 MUSIK</button>
+  </div>
+
+  <div class="challenge">
+    <h3>🎁 TANTANGAN HARI INI</h3>
+    <p id="challengeText">Peluk orang yang ngirimin ini, sekarang juga!</p>
+    <button onclick="gantiChallenge()">GANTI TANTANGAN 🔄</button>
+  </div>
+
+  <p class="footer">Dibuat khusus, cuma buat 1 orang ✨ | https://mistu123-bib.github.io/mistu/</p>
+</div>
+
+<audio id="musik" loop preload="auto"></audio>
+
+<script>
+let nama = "";
+let laguMain = false;
+let musicIndex = 0;
+const laguList = [
+  "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-9.mp3",
+  "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3",
+  "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-12.mp3"
+];
+
+function masuk(){
+  const input = document.getElementById('namaInput').value.trim();
+  if(!input){ alert('Isi dulu nama sayang kamu!'); return; }
+  nama = input;
+  document.getElementById('namaSayang').innerText = nama;
+  document.getElementById('opening').classList.add('hidden');
+  document.getElementById('main').classList.remove('hidden');
+  document.getElementById('tanggal').innerText = new Date().toLocaleDateString('id-ID',{day:'numeric',month:'long'});
+  let persen = 90 + Math.floor(Math.random()*11);
+  setTimeout(()=>{ document.getElementById('meterFill').style.width = persen + '%'; },200);
+  document.getElementById('meterText').innerText = persen + '% - Sayang Banget!';
+  gombalLagi();
+  setInterval(buatHatiJatuh, 700);
+  // COBA NYALAIN MUSIK OTOMATIS
+  putarMusik();
+}
+
+const gombals = [
+  "Kamu itu kayak notifikasi penting, sekali muncul langsung bikin senyum.",
+  "Kalau dunia ini film, kamu pemeran utamanya di hati aku.",
+  "Aku nggak butuh Google Maps, soalnya ujung-ujungnya pulangnya ke kamu.",
+  "Kamu tau nggak? Senyum kamu itu kayak charger, bikin hati aku penuh lagi.",
+  "Orang bilang cinta itu buta, tapi aku liat kamu jelas banget cantiknya.",
+  "Kalau kamu jadi lagu, aku bakal puter kamu tiap hari tanpa skip.",
+  "Kamu itu kayak matahari sore di sawah, selalu bikin tenang.",
+  "Jangan jauh-jauh ya, soalnya hati aku nggak ada GPS buat nyari kamu.",
+  "Kamu itu rumah, mau pergi sejauh apapun pulangnya tetep ke kamu.",
+  "Kalau sayang bisa dihitung, kalkulator aku udah meledak.",
+  "Nanat, kamu itu alasan kenapa HP aku nggak pernah sepi notif.",
+  "Setiap hari sama kamu itu kayak hari Minggu, selalu pengen diulang.",
+  "Kamu itu kayak daster rayon, adem, nyaman, bikin betah di rumah.",
+  "Aku rela jadi kasur, biar kamu bisa rebahan di hati aku terus."
+];
+
+const challenges = [
+  "Peluk orang yang ngirimin ini, sekarang juga!",
+  "Kirim foto senyum kamu sekarang!",
+  "Chat 'Aku Sayang Kamu' ke yang ngirim ini!",
+  "Video call 1 menit, nggak boleh ketawa!",
+  "Sebut 3 hal yang kamu suka dari dia!"
+];
+
+function gombalLagi(){
+  const acak = gombals[Math.floor(Math.random()*gombals.length)];
+  const el = document.getElementById('gombalText');
+  el.innerText = "";
+  let i = 0;
+  clearInterval(window._ketik);
+  window._ketik = setInterval(()=>{
+    el.innerText += acak.charAt(i);
+    i++;
+    if(i >= acak.length) clearInterval(window._ketik);
+  }, 25);
+  buatHatiJatuh();
+  if(navigator.vibrate) navigator.vibrate(50);
+}
+function gantiChallenge(){
+  document.getElementById('challengeText').innerText = challenges[Math.floor(Math.random()*challenges.length)];
+  buatHatiJatuh();
+}
+function kirimWa(){
+  const teks = document.getElementById('gombalText').innerText;
+  window.open('https://wa.me/?text=' + encodeURIComponent('Buat '+nama+' ❤️\n\n'+teks+'\n\nCoba buka ini: https://mistu123-bib.github.io/mistu/'),'_blank');
+}
+function putarMusik(){
+  const m = document.getElementById('musik');
+  const btn = document.getElementById('btnMusik');
+  if(!laguMain){
+    m.src = laguList[musicIndex];
+    m.play().then(()=>{
+      laguMain = true;
+      btn.innerText = '⏸️ MATIIN';
+      btn.classList.add('music-on');
+    }).catch(()=>{
+      musicIndex++;
+      if(musicIndex < laguList.length){ putarMusik(); }
+    });
+  } else {
+    m.pause(); laguMain = false;
+    btn.innerText = '🎵 MUSIK';
+    btn.classList.remove('music-on');
+  }
+}
+function buatHatiJatuh(){
+  const hearts = ['❤️','💕','💖','✨','🌸','💘'];
+  const h = document.createElement('div');
+  h.innerText = hearts[Math.floor(Math.random()*hearts.length)];
+  h.style.cssText = 'position:fixed;top:-20px;left:'+Math.random()*100+'vw;font-size:'+(18+Math.random()*22)+'px;z-index:999;pointer-events:none;animation:jatuh 3s linear forwards';
+  document.body.appendChild(h);
+  setTimeout(()=>h.remove(), 3000);
+}
+</script>
+</body>
+</html>
