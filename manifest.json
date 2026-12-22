@@ -1,0 +1,21 @@
+{
+  "name": "Gombal - Buat Sayang",
+  "short_name": "Gombal",
+  "start_url": "/mistu/",
+  "display": "standalone",
+  "background_color": "#ff2e63",
+  "theme_color": "#ff2e63",
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "https://cdn-icons-png.flaticon.com/512/833/833472.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "https://cdn-icons-png.flaticon.com/512/833/833472.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
